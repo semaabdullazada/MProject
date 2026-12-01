@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Domain/Domain.csproj" Id="6997af1e-7761-4b20-a605-7002aff1ab08" />
+  <Project Path="MyProject/ShopApplication.csproj" />
+  <Project Path="Repository/Repository.csproj" Id="3ef26b76-66e2-498f-9c64-fc02f3320e20" />
+  <Project Path="Service/Service.csproj" Id="dc8e8198-2c7d-4c00-9159-8354b4019f82" />
+</Solution>
