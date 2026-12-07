@@ -10,7 +10,7 @@ namespace Service.Services
         private readonly IProductRepo _productRepo;
         public void CreateCategory(Category category)
         {
-            if (string.IsNullOrEmpty(category.Name))
+            if (string.IsNullOrWhiteSpace(category.Name))
             {
                 throw new Exception("Category name cannot be empty");
             }
@@ -32,7 +32,7 @@ namespace Service.Services
 
             if (product.Any())
             {
-                throw new Exception("Category siline bilmez");
+                throw new Exception("Category can not be delete");
             }
             _categoryRepo.DeleteCategoryById(id);
         }
@@ -40,22 +40,26 @@ namespace Service.Services
 
         public List<Category> GetAllCategories()
         {
-            throw new NotImplementedException();
+            return _categoryRepo.GetAllCategories();
         }
 
         public Category GetCategoryById(int id)
         {
-            throw new NotImplementedException();
+            return _categoryRepo.GetCategoryById(id);
         }
 
         public List<Category> SearchCategoriesByName(string name)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new Exception("Name cannot be empty");
+            }
+            return _categoryRepo.SearchCategoriesByName(name);
         }
 
         public List<Category> SortCategoryByName()
         {
-            throw new NotImplementedException();
+            return _categoryRepo.SortCategoryByName();
         }
 
         public void UpdateCategory(Category category)

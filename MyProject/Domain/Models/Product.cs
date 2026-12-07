@@ -4,13 +4,11 @@ using System.Text;
 
 namespace Domain.Models
 {
-    public class Product
+    public class Product:BaseEntity
     {
-        public int Id { get; set; }
-        public string Name { get; set; }
+        public string Name { get; set; }= string.Empty;
         public int Count { get; set; }
         public decimal Price { get; set; }
-        public Category Category { get; set; }
-        public DateTime CreatedDate { get; set; }
+        public Category Category { get; set; } = null;
     }
 }

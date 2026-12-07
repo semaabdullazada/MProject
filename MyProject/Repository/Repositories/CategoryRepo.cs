@@ -14,6 +14,7 @@ namespace Repository.Repositories
 
         public void CreateCategory(Category category)
         {
+            category.Id = _context.GenerateCategoryId();
             _context.Categories.Add(category);
         }
 
@@ -60,7 +61,7 @@ namespace Repository.Repositories
                 .FirstOrDefault(c => c.Id == category.Id);
             if (existing == null)
             {
-                throw new Exception("Categroy is not null");
+                throw new Exception("Categroy not found");
             }
             existing.Name = category.Name;
         }
