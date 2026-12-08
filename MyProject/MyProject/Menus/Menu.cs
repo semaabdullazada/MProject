@@ -28,9 +28,8 @@ namespace ShopApplication.Menus
                 Console.WriteLine("5. Sort Categories By Name       13. Filter Products By Category Name");
                 Console.WriteLine("6. Search Categories By Name     14. Sort Products By Price");
                 Console.WriteLine("7. Get All Categories            15. Get All Products");
-                Console.WriteLine("8. Create Product                15. Exit");
+                Console.WriteLine("8. Create Product                0. Exit");
 
-                Console.WriteLine("0. Exit");
                 string? choice;
 
                 while (true)
