@@ -1,6 +1,6 @@
 ﻿using Domain.Models;
 using Service.Services;
-
+using ShopApplication.Helpers;
 namespace ShopApplication.Menus
 {
     public class Menu 
@@ -14,6 +14,7 @@ namespace ShopApplication.Menus
         }
         public void Show()
         {
+
             while (true)
             {
                 Console.WriteLine("\nSHOP APPLICATION");
@@ -35,10 +36,21 @@ namespace ShopApplication.Menus
                 Console.WriteLine("15. Get All Products");
 
                 Console.WriteLine("0. Exit");
+                string? choice;
 
-                Console.Write("Enter your choice: ");
-                string? choice = Console.ReadLine();
+                while (true)
+                {
+                    Console.Write("Enter your choice: ");
 
+                    if (int.TryParse(Console.ReadLine(), out int parsedChoice)
+                        && parsedChoice >= 0 && parsedChoice <= 15)
+                    {
+                        choice = parsedChoice.ToString();
+                        break;
+                    }
+
+                    Console.WriteLine("Invalid choice. Try again.");
+                }
                 if (choice == "0")
                 {
                     Console.WriteLine("Goodbye!");
@@ -49,8 +61,7 @@ namespace ShopApplication.Menus
                     switch (choice)
                     {
                         case "1":
-                            Console.WriteLine("Enter category name: ");
-                            string name = Console.ReadLine() ?? "";
+                           string name = InputHelper.ReadString("Enter category name: ");
 
                             Category category = new Category();
                             category.Name = name;
@@ -58,17 +69,13 @@ namespace ShopApplication.Menus
 
                             Console.WriteLine("Category created successfully");
                             break;
+                             
 
                         case "2":
 
-                            Console.WriteLine("Enter category id: ");
-                            //string newName = Console.ReadLine() ?? "";
+                            int categoryId = InputHelper.ReadInt("Enter the ID of the category you want to update:");
 
-                            int categoryId;
-                            bool isValid =int.TryParse(Console.ReadLine(), out categoryId);
-                            if (isValid == false) { Console.WriteLine("invalid id"); break; }
-                            Console.WriteLine("Enter new category name: ");
-                            string newName = Console.ReadLine() ?? "";
+                            string newName = InputHelper.ReadString("Enter new category name:");
 
                             Category updateCategory = new Category();
 
