@@ -8,6 +8,10 @@
             {
                 Console.WriteLine(message);
                 string value = Console.ReadLine() ?? "";
+                if (value.Trim().ToLower() == "q")
+                {
+                    throw new OperationCanceledException();
+                }
 
                 if (!string.IsNullOrWhiteSpace(value))
                 {
@@ -16,6 +20,7 @@
 
                 Console.WriteLine("Input cannot be empty");
             }
+
         }
 
         public static int ReadInt(string message, int min = 1)

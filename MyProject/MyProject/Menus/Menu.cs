@@ -1,6 +1,8 @@
 ﻿using Domain.Models;
 using Service.Services;
 using ShopApplication.Helpers;
+//using Service.HElper
+using System.ComponentModel.DataAnnotations;
 namespace ShopApplication.Menus
 {
     public class Menu 
@@ -14,26 +16,27 @@ namespace ShopApplication.Menus
         }
         public void Show()
         {
-
+            string? answer;
             while (true)
             {
                 Console.WriteLine("\nSHOP APPLICATION");
 
-                Console.WriteLine("1. Create Category");
-                Console.WriteLine("2. Update Category");
-                Console.WriteLine("3. Delete Category");
-                Console.WriteLine("4. Get Category By Id");
-                Console.WriteLine("5. Sort Categories By Name");
-                Console.WriteLine("6. Search Categories By Name");
-                Console.WriteLine("7. Get All Categories");
-                Console.WriteLine("8. Create Product");
-                Console.WriteLine("9. Update Product");
-                Console.WriteLine("10. Delete Product");
-                Console.WriteLine("11. Get Product By Id");
-                Console.WriteLine("12. Search Products By Name");
-                Console.WriteLine("13. Filter Products By Category Name");
-                Console.WriteLine("14. Sort Products By Price");
-                Console.WriteLine("15. Get All Products");
+                Console.WriteLine("1. Create Category               9. Update Product");
+                Console.WriteLine("2. Update Category               10. Delete Product");
+                Console.WriteLine("3. Delete Category               11.Get Product By Id");
+                Console.WriteLine("4. Get Category By Id            12. Search Products By Name");
+                Console.WriteLine("5. Sort Categories By Name       13. Filter Products By Category Name");
+                Console.WriteLine("6. Search Categories By Name     14. Sort Products By Price");
+                Console.WriteLine("7. Get All Categories            15. Get All Products");
+                Console.WriteLine("8. Create Product                15. Exit");
+                //Console.WriteLine("8. Create Product");
+                //Console.WriteLine("9. Update Product");
+                //Console.WriteLine("10. Delete Product");
+                //Console.WriteLine("11. Get Product By Id");
+                //Console.WriteLine("12. Search Products By Name");
+                //Console.WriteLine("13. Filter Products By Category Name");
+                //Console.WriteLine("14. Sort Products By Price");
+                //Console.WriteLine("15. Get All Products");
 
                 Console.WriteLine("0. Exit");
                 string? choice;
@@ -61,58 +64,120 @@ namespace ShopApplication.Menus
                     switch (choice)
                     {
                         case "1":
-                           string name = InputHelper.ReadString("Enter category name: ");
+                            while (true)
+                            {
+                                try
+                                {
+                                    string name = InputHelper.ReadString("Enter category name: ");
 
-                            Category category = new Category();
-                            category.Name = name;
-                            _categoryService.CreateCategory(category);
+                                    Category category = new Category();
+                                    category.Name = name;
 
-                            Console.WriteLine("Category created successfully");
+                                    _categoryService.CreateCategory(category);
+
+                                    Console.WriteLine("Category created successfully");
+                                    break;
+                                }
+                                catch (OperationCanceledException)
+                                {
+                                    break;
+                                }
+                                catch (Exception ex)
+                                {
+                                    Console.WriteLine(ex.Message);
+                                }
+                            }
                             break;
-                             
+
 
                         case "2":
 
-                            int categoryId = InputHelper.ReadInt("Enter the ID of the category you want to update:");
+                            int categoryId = InputHelper.ReadInt(
+                                "Enter the ID of the category you want to update:");
 
-                            string newName = InputHelper.ReadString("Enter new category name:");
+                            _categoryService.GetCategoryById(categoryId);
 
-                            Category updateCategory = new Category();
+                            while (true)
+                            {
+                                string newName = InputHelper.ReadString(
+                                    "Enter new category name:");
 
-                            updateCategory.Id = categoryId;
-                            updateCategory.Name = newName;
+                                Category updateCategory = new Category();
 
-                            _categoryService.UpdateCategory(updateCategory);
+                                updateCategory.Id = categoryId;
+                                updateCategory.Name = newName;
 
-                            Console.WriteLine("Category updated successfully");
+                                try
+                                {
+                                    _categoryService.UpdateCategory(updateCategory);
+
+                                    Console.WriteLine("Category updated successfully");
+                                    break;
+                                }
+                                catch (OperationCanceledException)
+                                {
+                                    break;
+                                }
+                                catch (Exception ex)
+                                {
+                                    Console.WriteLine(ex.Message);
+                                }
+                            }
+
                             break;
 
                         case "3":
-                            Console.WriteLine("Enter the ID of the category you want to delete: ");
-                            string id = Console.ReadLine() ?? "";
-                            int deleteId;
-                            bool isDeleteValid = int.TryParse(id, out deleteId);
-                            if (isDeleteValid == false)
+
+                            while (true)
                             {
-                                Console.WriteLine("Invalid id");
-                                break;
-                            }
-                            _categoryService.DeleteCategoryById(deleteId);
-                            Console.WriteLine("Category deleted successfully");
-                            break;
-                        case "4":
-                            Console.WriteLine("Enter the ID for the category: ");
-                            string enteredId = Console.ReadLine() ?? "";
-                            int showData;
-                            bool isShowedData = int.TryParse(enteredId, out showData);
-                            if (isShowedData == false)
-                            {
-                                Console.WriteLine("invalid id");
+
+                                try
+                                {
+                                int categoryDeletedId = InputHelper.ReadInt(
+                                    "Enter the ID of the category you want to delete:");
+                                    _categoryService.DeleteCategoryById(categoryDeletedId);
+
+                                    Console.WriteLine("Category deleted successfully");
                                     break;
+                                }
+                                catch (OperationCanceledException)
+                                {
+                                    break;
+                                }
+                                catch (Exception ex)
+                                {
+                                    Console.WriteLine(ex.Message);
+                                }
                             }
 
-                            Category foundCategory = _categoryService.GetCategoryById(showData);
-                                Console.WriteLine($"{foundCategory.Id}\n{foundCategory.Name}\n{foundCategory.CreatedDate}");
+                            break;
+                        case "4":
+
+                            while (true)
+                            {
+                                try
+                                {
+                                    int showData = InputHelper.ReadInt(
+                                        "Enter the ID for the category:");
+
+                                    Category foundCategory = _categoryService.GetCategoryById(showData);
+
+                                    Console.WriteLine($"Id: {foundCategory.Id}");
+                                    Console.WriteLine($"Name: {foundCategory.Name}");
+                                    Console.WriteLine($"CreatedDate: {foundCategory.CreatedDate}");
+
+                                    break;
+                                }
+                                catch (OperationCanceledException)
+                                {
+                                    break;
+                                }
+                                catch (Exception ex)
+                                {
+                                    Console.WriteLine(ex.Message);
+                                }
+                            }
+
                             break;
                         case "5":
                             Console.WriteLine("Sort Categories By Name: ");
@@ -160,40 +225,79 @@ namespace ShopApplication.Menus
                             }
                                 break;
                         case "8":
-                            Console.WriteLine("Enter product name: ");
-                            string nameOfProduct = Console.ReadLine() ?? "";
 
-                            Console.WriteLine("Enter product count: ");
+                            if (_categoryService.GetAllCategories().Count == 0)
+                            {
+                                Console.WriteLine("Create a category first");
+                                break;
+                            }
+
+                            string nameOfProduct;
+
+                            while (true)
+                            {
+                                nameOfProduct = InputHelper.ReadString("Enter product name: ");
+
+                                if (nameOfProduct.Any(c => !char.IsLetter(c) && c != ' '))
+                                {
+                                    Console.WriteLine("Product name must contain only letters");
+                                    continue;
+                                }
+
+                                break;
+                            }
                             int countOfProduct;
-                            bool isValidCount = int.TryParse(Console.ReadLine(), out countOfProduct);
 
-                            if (isValidCount == false || countOfProduct < 0)
+                            while (true)
                             {
+                                Console.WriteLine("Enter product count: ");
+
+                                if (int.TryParse(Console.ReadLine(), out countOfProduct)
+                                    && countOfProduct >= 0)
+                                {
+                                    break;
+                                }
+
                                 Console.WriteLine("Invalid count");
-                                break;
                             }
-
-                            Console.WriteLine("Enter product price: ");
                             decimal priceOfProduct;
-                            bool isValidPrice = decimal.TryParse(Console.ReadLine(), out priceOfProduct);
 
-                            if (isValidPrice == false || priceOfProduct < 0)
+                            while (true)
                             {
+                                Console.WriteLine("Enter product price: ");
+
+                                if (decimal.TryParse(Console.ReadLine(), out priceOfProduct)
+                                    && priceOfProduct >= 0)
+                                {
+                                    break;
+                                }
+
                                 Console.WriteLine("Invalid price");
-                                break;
                             }
 
-                            Console.WriteLine("Enter product category ID: ");
-                            int categoryIdOfProduct;
-                            bool isValidCategory = int.TryParse(Console.ReadLine(), out categoryIdOfProduct);
+                            Category categoryOfProduct;
 
-                            if (isValidCategory == false)
+                            while (true)
                             {
-                                Console.WriteLine("Invalid category ID");
-                                break;
-                            }
+                                Console.WriteLine("Enter product category ID: ");
 
-                            Category categoryOfProduct = _categoryService.GetCategoryById(categoryIdOfProduct);
+                                if (!int.TryParse(Console.ReadLine(), out int categoryIdOfProduct)
+                                    || categoryIdOfProduct <= 0)
+                                {
+                                    Console.WriteLine("Invalid category ID");
+                                    continue;
+                                }
+
+                                try
+                                {
+                                    categoryOfProduct = _categoryService.GetCategoryById(categoryIdOfProduct);
+                                    break;
+                                }
+                                catch (Exception ex)
+                                {
+                                    Console.WriteLine(ex.Message);
+                                }
+                            }
 
                             Product product = new Product();
                             product.Name = nameOfProduct;
@@ -377,6 +481,25 @@ namespace ShopApplication.Menus
                 catch (Exception ex)
                 {
                     Console.WriteLine(ex.Message);
+                }
+
+                while (true)
+                {
+                    Console.WriteLine("Davam etmek ucun y/n:");
+                    answer = Console.ReadLine()?.Trim().ToLower();
+
+                    if (answer == "y" || answer == "n")
+                    {
+                        break;
+                    }
+
+                    Console.WriteLine("Duzgun emeliyyat daxil edin");
+                }
+
+                if (answer == "n")
+                {
+                    Console.WriteLine("Program closed");
+                    return;
                 }
             }
         }

@@ -7,7 +7,7 @@ namespace Repository.Repositories.IRepositories
         void CreateProduct (Product product);
         void UpdateProduct (Product product);
         void DeleteProduct (int id);
-        Product GetProductById (int id);
+        Product? GetProductById (int id);
         List<Product> SearchProductsByName(string name);
 
         List<Product> FilterProductsByCategoryName(string categoryName);

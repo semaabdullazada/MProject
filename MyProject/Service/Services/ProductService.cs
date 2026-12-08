@@ -17,35 +17,15 @@ namespace Service.Services
 
         public void CreateProduct(Product product)
         {
-            if (string.IsNullOrWhiteSpace(product.Name))
-            {
-                throw new Exception("Product name cannot be empty");
-            }
-
-            if (product.Count < 0)
-            {
-                throw new Exception("Product count cannot be negative");
-            }
-
-            if (product.Price < 0)
-            {
-                throw new Exception("Product price cannot be negative");
-            }
-
-            if (product.Category == null)
-            {
-                throw new Exception("Category cannot be null");
-            }
-
-            var category = _categoryRepo.GetCategoryById(product.Category.Id);
-
-            product.Category = category;
+            ValidateProduct(product);
 
             _productRepo.CreateProduct(product);
         }
 
         public void DeleteProductById(int id)
         {
+            GetProductById(id);
+
             _productRepo.DeleteProduct(id);
         }
 
@@ -56,7 +36,7 @@ namespace Service.Services
                 throw new Exception("Category name cannot be empty");
             }
 
-            return _productRepo.FilterProductsByCategoryName(categoryName);
+            return _productRepo.FilterProductsByCategoryName(categoryName.Trim());
         }
 
         public List<Product> GetAllProducts()
@@ -66,7 +46,14 @@ namespace Service.Services
 
         public Product GetProductById(int id)
         {
-            return _productRepo.GetProductById(id);
+            var product = _productRepo.GetProductById(id);
+
+            if (product == null)
+            {
+                throw new Exception("Product not found");
+            }
+
+            return product;
         }
 
         public List<Product> SearchProductsByName(string name)
@@ -76,7 +63,7 @@ namespace Service.Services
                 throw new Exception("Search name cannot be empty");
             }
 
-            return _productRepo.SearchProductsByName(name);
+            return _productRepo.SearchProductsByName(name.Trim());
         }
 
         public List<Product> SortProductsByPrice()
@@ -86,9 +73,25 @@ namespace Service.Services
 
         public void UpdateProduct(Product product)
         {
+            GetProductById(product.Id);
+
+            ValidateProduct(product);
+
+            _productRepo.UpdateProduct(product);
+        }
+
+        private void ValidateProduct(Product product)
+        {
             if (string.IsNullOrWhiteSpace(product.Name))
             {
                 throw new Exception("Product name cannot be empty");
+            }
+
+            product.Name = product.Name.Trim();
+
+            if (product.Name.Any(c => !char.IsLetter(c) && c != ' '))
+            {
+                throw new Exception("Product name must contain only letters");
             }
 
             if (product.Count < 0)
@@ -103,16 +106,17 @@ namespace Service.Services
 
             if (product.Category == null)
             {
-                throw new Exception("Category cannot be null");
+                throw new Exception("Category is required");
             }
-
-            _productRepo.GetProductById(product.Id);
 
             var category = _categoryRepo.GetCategoryById(product.Category.Id);
 
-            product.Category = category;
+            if (category == null)
+            {
+                throw new Exception("Category not found");
+            }
 
-            _productRepo.UpdateProduct(product);
+            product.Category = category;
         }
     }
 }

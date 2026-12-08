@@ -46,7 +46,7 @@ namespace Repository.Repositories
             return _context.Products.ToList();
         }
 
-        public Product GetProductById(int id)
+        public Product? GetProductById(int id)
         {
             var product = _context.Products
                 .FirstOrDefault(p => p.Id == id);

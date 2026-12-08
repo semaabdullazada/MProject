@@ -1,12 +1,15 @@
-﻿using Domain.Models;
+﻿
+using Domain.Models;
 using Repository.Data;
 using Repository.Repositories.IRepositories;
+
 
 namespace Repository.Repositories
 {
     public class CategoryRepo : ICategoryRepo
     {
         private readonly AppDbContext _context;
+
         public CategoryRepo(AppDbContext context)
         {
             _context = context;
@@ -20,12 +23,12 @@ namespace Repository.Repositories
 
         public void DeleteCategoryById(int id)
         {
-            var category = _context.Categories.FirstOrDefault(c => c.Id == id);
-                if (category == null)
+            var category = GetCategoryById(id);
+
+            if (category != null)
             {
-                throw new Exception("Category not found");
+                _context.Categories.Remove(category);
             }
-            _context.Categories.Remove(category);
         }
 
         public List<Category> GetAllCategories()
@@ -33,13 +36,11 @@ namespace Repository.Repositories
             return _context.Categories.ToList();
         }
 
-        public Category GetCategoryById(int id)
+        public Category? GetCategoryById(int id)
         {
-            var category = _context.Categories.FirstOrDefault(c => c.Id == id);
-            if (category == null)
-            {
-                throw new Exception("Category not found");
-            }
+            var category = _context.Categories
+                .FirstOrDefault(c => c.Id == id);
+
             return category;
         }
 
@@ -52,19 +53,19 @@ namespace Repository.Repositories
 
         public List<Category> SortCategoryByName()
         {
-            return _context.Categories.OrderBy(c => c.Name).ToList();
+            return _context.Categories
+                .OrderBy(c => c.Name)
+                .ToList();
         }
 
         public void UpdateCategory(Category category)
         {
-            var existing = _context.Categories
-                .FirstOrDefault(c => c.Id == category.Id);
-            if (existing == null)
-            {
-                throw new Exception("Categroy not found");
-            }
-            existing.Name = category.Name;
-        }
+            var existing = GetCategoryById(category.Id);
 
+            if (existing != null)
+            {
+                existing.Name = category.Name;
+            }
+        }
     }
 }
