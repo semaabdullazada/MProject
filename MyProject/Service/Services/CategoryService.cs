@@ -1,5 +1,6 @@
 ﻿using Domain.Models;
 using Repository.Repositories.IRepositories;
+using Service.Helpers.Constants;
 using Service.Services.IServices;
 
 namespace Service.Services
@@ -19,25 +20,21 @@ namespace Service.Services
         {
             if (string.IsNullOrWhiteSpace(category.Name))
             {
-                throw new Exception("Category name cannot be empty");
+                throw new Exception(Messages.CategoryNameEmpty);
             }
 
             if (category.Name.Any(c => !char.IsLetter(c) && c != ' '))
             {
-                throw new Exception("Category name must contain only letters");
+                throw new Exception(Messages.CategoryNameInvalid);
             }
 
-            if (_categoryRepo.GetAllCategories().Any(c =>
-                c.Name.Equals(category.Name, StringComparison.OrdinalIgnoreCase)))
-            {
-                throw new Exception("Category with this name already exists");
-            }
             category.Name = category.Name.Trim();
 
             while (category.Name.Contains("  "))
             {
                 category.Name = category.Name.Replace("  ", " ");
             }
+
             _categoryRepo.CreateCategory(category);
         }
         public void DeleteCategoryById(int id)
@@ -48,7 +45,7 @@ namespace Service.Services
 
             if (products.Any())
             {
-                throw new Exception("Category cannot be deleted because it has products");
+                throw new Exception(Messages.CategoryHasProducts);
             }
 
             _categoryRepo.DeleteCategoryById(id);
@@ -63,14 +60,14 @@ namespace Service.Services
         {
             if (id <= 0)
             {
-                throw new Exception("Category ID must be greater than zero");
+                throw new Exception(Messages.InvalidCategoryId);
             }
 
             var category = _categoryRepo.GetCategoryById(id);
 
             if (category == null)
             {
-                throw new Exception("Category not found");
+                throw new Exception(Messages.CategoryNotFound);
             }
 
             return category;
@@ -80,7 +77,7 @@ namespace Service.Services
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new Exception("Search cannot be empty");
+                throw new Exception(Messages.SearchNameEmpty);
             }
             name = name.Trim();
             return GetAllCategories().Where(c => c.Name.ToLower().Contains(name.ToLower())).ToList();
@@ -96,14 +93,14 @@ namespace Service.Services
 
             if (string.IsNullOrWhiteSpace(category.Name))
             {
-                throw new Exception("Category name cannot be empty");
+                throw new Exception(Messages.CategoryNameEmpty);
             }
 
             category.Name = category.Name.Trim();
 
             if (category.Name.Any(c => !char.IsLetter(c) && c != ' '))
             {
-                throw new Exception("Category name must contain only letters");
+                throw new Exception(Messages.CategoryNameInvalid);
             }
             category.Name = category.Name.Trim();
 

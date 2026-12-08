@@ -1,5 +1,5 @@
 ﻿using System;
-
+using Service.Helpers.Constants;
 namespace Service.Helpers.Constants
 {
     public static class Messages
@@ -10,9 +10,16 @@ namespace Service.Helpers.Constants
         public const string CategoryDeleted = "Category deleted successfully";
         public const string CategoryNotFound = "Category not found";
         public const string CategoryNameEmpty = "Category name cannot be empty";
+        public const string CategoryNameInvalid = "Category name must contain only letters";
         public const string CategoryHasProducts = "Category cannot be deleted because it contains products";
         public const string NoCategories = "No categories found";
-         
+        public const string InvalidCategoryId = "Category ID must be greater than zero";
+
+
+        public const string ProductAlreadyExists = "Product already exists";
+        public const string ProductNameInvalid = "Product name must contain only letters";
+        public const string InvalidProductId = "Product ID must be greater than zero";
+
         public const string ProductCreated = "Product created successfully";
         public const string ProductUpdated = "Product updated successfully";
         public const string ProductDeleted = "Product deleted successfully";

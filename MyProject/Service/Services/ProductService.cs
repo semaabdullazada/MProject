@@ -1,6 +1,7 @@
 ﻿using Domain.Models;
 using Repository.Repositories.IRepositories;
 using Service.Services.IServices;
+using Service.Helpers.Constants;
 
 namespace Service.Services
 {
@@ -33,7 +34,7 @@ namespace Service.Services
         {
             if (string.IsNullOrWhiteSpace(categoryName))
             {
-                throw new Exception("Category name cannot be empty");
+                throw new Exception(Messages.CategoryNameEmpty);
             }
 
             categoryName = categoryName.Trim();
@@ -55,14 +56,14 @@ namespace Service.Services
         {
             if (id <= 0)
             {
-                throw new Exception("Product ID must be greater than zero");
+                throw new Exception(Messages.InvalidProductId);
             }
 
             var product = _productRepo.GetProductById(id);
 
             if (product == null)
             {
-                throw new Exception("Product not found");
+                throw new Exception(Messages.ProductNotFound);
             }
 
             return product;
@@ -72,7 +73,7 @@ namespace Service.Services
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new Exception("Search name cannot be empty");
+                throw new Exception(Messages.SearchNameEmpty);
             }
 
             name = name.Trim();
@@ -104,12 +105,12 @@ namespace Service.Services
         {
             if (product.Name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
             {
-                throw new Exception("Product name must contain only letters and digits");
+                throw new Exception(Messages.ProductNameInvalid);
             }
 
             if (_productRepo.GetAllProducts().Any(p =>p.Name.ToLower() == product.Name.ToLower() && p.Id != product.Id))
             {
-                throw new Exception("Product already exists");
+                throw new Exception(Messages.ProductAlreadyExists);
             }
 
             if (product.Count < 0)
@@ -118,7 +119,7 @@ namespace Service.Services
             }
             if (string.IsNullOrWhiteSpace(product.Name))
             {
-                throw new Exception("Product name cannot be empty");
+                throw new Exception(Messages.ProductNameInvalid);
             }
 
             product.Name = product.Name.Trim();
@@ -130,34 +131,34 @@ namespace Service.Services
 
             if (product.Name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
             {
-                throw new Exception("Product name must contain only letters");
+                throw new Exception(Messages.ProductNameInvalid);
             }
 
             if (product.Count < 0)
             {
-                throw new Exception("Product count cannot be negative");
+                throw new Exception(Messages.NegativeCount);
             }
 
             if (product.Price < 0)
             {
-                throw new Exception("Product price cannot be negative");
+                throw new Exception(Messages.NegativePrice);
             }
 
             if (product.Category == null)
             {
-                throw new Exception("Category is required");
+                throw new Exception(Messages.CategoryRequired);
             }
 
             if (product.Category.Id <= 0)
             {
-                throw new Exception("Invalid category ID");
+                throw new Exception(Messages.InvalidCategoryId);
             }
 
             var category = _categoryRepo.GetCategoryById(product.Category.Id);
 
             if (category == null)
             {
-                throw new Exception("Category not found");
+                throw new Exception(Messages.CategoryNotFound);
             }
 
             product.Category = category;
