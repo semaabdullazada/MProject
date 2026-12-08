@@ -48,7 +48,7 @@ namespace ShopApplication.Menus
                 }
                 if (choice == "0")
                 {
-                    Console.WriteLine("Goodbye!");
+                    Console.WriteLine("Thank you for using Shop Application");
                     break;
                 }
                 try
@@ -693,19 +693,30 @@ namespace ShopApplication.Menus
                             break;
 
                         case "15":
-                            Console.WriteLine("All Products are here");
+
                             List<Product> productsAll = _productService.GetAllProducts();
+
                             if (productsAll.Count == 0)
                             {
                                 Console.WriteLine("No products found");
+                                break;
                             }
+
+                            Console.WriteLine("All Products:");
+
                             foreach (var item in productsAll)
                             {
+                                Console.WriteLine($"ID: {item.Id}");
+                                Console.WriteLine($"Name: {item.Name}");
                                 Console.WriteLine($"Count: {item.Count}");
                                 Console.WriteLine($"Price: {item.Price}");
-                                Console.WriteLine($"Category: {item.Category}");
+                                Console.WriteLine($"Category: {item.Category.Name}");
+                                Console.WriteLine($"CreatedDate: {item.CreatedDate}");
+                                Console.WriteLine();
                             }
+
                             break;
+
                         default:
                             Console.WriteLine("Invalid choice");
                             break;
@@ -730,11 +741,7 @@ namespace ShopApplication.Menus
                     Console.WriteLine("Duzgun emeliyyat daxil edin");
                 }
 
-                if (answer == "n")
-                {
-                    Console.WriteLine("Program closed");
-                    return;
-                }
+                
             }
         }
     }
