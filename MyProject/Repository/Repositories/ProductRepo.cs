@@ -20,8 +20,7 @@ namespace Repository.Repositories
 
         public void DeleteProduct(int id)
         {
-            var product = _context.Products
-      .FirstOrDefault(p => p.Id == id);
+            var product = _context.Products.FirstOrDefault(p => p.Id == id);
 
             if (product == null)
             {
@@ -33,12 +32,8 @@ namespace Repository.Repositories
 
         public List<Product> FilterProductsByCategoryName(string categoryName)
         {
-            return _context.Products
-        .Where(p => p.Category.Name.Equals(
-            categoryName,
-            StringComparison.OrdinalIgnoreCase))
-        .ToList();
-
+            return GetAllProducts().Where(p => p.Category.Name.ToLower() == categoryName.ToLower())
+    .ToList();
         }
 
         public List<Product> GetAllProducts()
@@ -48,8 +43,7 @@ namespace Repository.Repositories
 
         public Product? GetProductById(int id)
         {
-            var product = _context.Products
-                .FirstOrDefault(p => p.Id == id);
+            var product = _context.Products.FirstOrDefault(p => p.Id == id);
 
             if (product == null)
             {
@@ -61,48 +55,27 @@ namespace Repository.Repositories
 
         public List<Product> GetProductsByCategoryId(int categoryId)
         {
-            return _context.Products
-      .Where(p => p.Category.Id == categoryId)
-      .ToList();
+            return _context.Products.Where(p => p.Category.Id == categoryId).ToList();
         }
 
         public List<Product> SearchProductsByName(string name)
         {
-            return _context.Products
-       .Where(p => p.Name.Contains(
-           name,
-           StringComparison.OrdinalIgnoreCase))
-       .ToList();
+            return _context.Products.Where(p => p.Name.Contains(name,StringComparison.OrdinalIgnoreCase)).ToList();
         }
 
         public List<Product> SortProductsByPrice()
         {
-            return _context.Products
-        .OrderBy(p => p.Price)
-        .ToList();
+            return GetAllProducts().OrderBy(p => p.Price).ToList();
         }
 
         public void UpdateProduct(Product product)
         {
-            var existing = _context.Products
-        .FirstOrDefault(p => p.Id == product.Id);
-
-            if (existing == null)
-            {
-                throw new Exception("Product not found");
-            }
+            var existing = GetProductById(product.Id);
 
             existing.Name = product.Name;
             existing.Count = product.Count;
             existing.Price = product.Price;
             existing.Category = product.Category;
         }
-
-        //public List<Product> GetProductsByCategoryId(int categoryId)
-        //{
-        //    return _context.Products.
-        //        Where(p=>p.Category.Id == categoryId)
-        //        .ToList();
-        //}
     }
 }

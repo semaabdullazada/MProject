@@ -36,6 +36,13 @@ namespace Service.Services
                 throw new Exception("Category name cannot be empty");
             }
 
+            categoryName = categoryName.Trim();
+
+            while (categoryName.Contains("  "))
+            {
+                categoryName = categoryName.Replace("  ", " ");
+            }
+
             return _productRepo.FilterProductsByCategoryName(categoryName.Trim());
         }
 
@@ -46,6 +53,11 @@ namespace Service.Services
 
         public Product GetProductById(int id)
         {
+            if (id <= 0)
+            {
+                throw new Exception("Product ID must be greater than zero");
+            }
+
             var product = _productRepo.GetProductById(id);
 
             if (product == null)
@@ -63,7 +75,14 @@ namespace Service.Services
                 throw new Exception("Search name cannot be empty");
             }
 
-            return _productRepo.SearchProductsByName(name.Trim());
+            name = name.Trim();
+
+            while (name.Contains("  "))
+            {
+                name = name.Replace("  ", " ");
+            }
+
+            return _productRepo.SearchProductsByName(name);
         }
 
         public List<Product> SortProductsByPrice()
@@ -73,15 +92,30 @@ namespace Service.Services
 
         public void UpdateProduct(Product product)
         {
-            GetProductById(product.Id);
-
+            Product existingProduct = GetProductById(product.Id);
             ValidateProduct(product);
+
+            product.CreatedDate = existingProduct.CreatedDate;
 
             _productRepo.UpdateProduct(product);
         }
 
         private void ValidateProduct(Product product)
         {
+            if (product.Name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
+            {
+                throw new Exception("Product name must contain only letters and digits");
+            }
+
+            if (_productRepo.GetAllProducts().Any(p =>p.Name.ToLower() == product.Name.ToLower() && p.Id != product.Id))
+            {
+                throw new Exception("Product already exists");
+            }
+
+            if (product.Count < 0)
+            {
+                throw new Exception("Product count cannot be negative");
+            }
             if (string.IsNullOrWhiteSpace(product.Name))
             {
                 throw new Exception("Product name cannot be empty");
@@ -89,7 +123,12 @@ namespace Service.Services
 
             product.Name = product.Name.Trim();
 
-            if (product.Name.Any(c => !char.IsLetter(c) && c != ' '))
+            while (product.Name.Contains("  "))
+            {
+                product.Name = product.Name.Replace("  ", " ");
+            }
+
+            if (product.Name.Any(c => !char.IsLetterOrDigit(c) && c != ' '))
             {
                 throw new Exception("Product name must contain only letters");
             }
@@ -107,6 +146,11 @@ namespace Service.Services
             if (product.Category == null)
             {
                 throw new Exception("Category is required");
+            }
+
+            if (product.Category.Id <= 0)
+            {
+                throw new Exception("Invalid category ID");
             }
 
             var category = _categoryRepo.GetCategoryById(product.Category.Id);

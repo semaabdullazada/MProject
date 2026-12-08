@@ -80,12 +80,11 @@ namespace Service.Services
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new Exception("Name cannot be empty");
+                throw new Exception("Search cannot be empty");
             }
-
-            return _categoryRepo.SearchCategoriesByName(name.Trim());
+            name = name.Trim();
+            return GetAllCategories().Where(c => c.Name.ToLower().Contains(name.ToLower())).ToList();
         }
-
         public List<Category> SortCategoryByName()
         {
             return _categoryRepo.SortCategoryByName();
